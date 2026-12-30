@@ -4,7 +4,7 @@ const https = require("https");
 const dns = require("dns").promises;
 
 const app = express();
-app.use(express.json());
+app.use(express.static(__dirname));
 
 app.post("/api/scan", async (req, res) => {
   try {
