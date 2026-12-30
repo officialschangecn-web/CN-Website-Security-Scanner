@@ -1,0 +1,16 @@
+
+{
+  "name": "cn-website-security-scanner",
+  "version": "1.0.0",
+  "description": "CN Website Security Scanner",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
