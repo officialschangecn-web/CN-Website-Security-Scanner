@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CN Website Security Scanner</title>
+<style>
+body{
+ background:#07111f;color:white;
+ font-family:Arial;text-align:center;
+ padding:20px;
+}
+h1{color:#00e5a8}
+.card{
+ background:#14283c;padding:20px;
+ border-radius:15px;margin:15px auto;
+ max-width:500px;
+}
+input{
+ width:90%;padding:13px;
+ border-radius:8px;border:0;
+}
+button{
+ padding:13px 20px;
+ background:#00d49a;border:0;
+ border-radius:8px;margin:12px;
+ font-weight:bold;
+}
+#result{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<h1>CN SECURITY SCANNER</h1>
+<p>Website Security Analysis</p>
+
+<div class="card">
+<h3>Website URL</h3>
+<input id="url" placeholder="https://example.com">
+<br>
+<button onclick="scan()">Scan Website</button>
+<div id="result"></div>
+</div>
+
+<script>
+async function scan(){
+ const url=document.getElementById("url").value.trim();
+ const result=document.getElementById("result");
+
+ if(!/^https:\/\//i.test(url)){
+ result.innerText="একটি HTTPS URL দিন।";
+ return;
+ }
+
+ try{
+ const parsed=new URL(url);
+ if(!parsed.hostname.includes(".")){
+ throw new Error("Invalid website");
+ }
+
+ result.innerText=
+ "Website: "+parsed.hostname+
+ "\nProtocol: "+parsed.protocol+
+ "\nHTTPS: Enabled"+
+ "\n\nএটি শুধু URL-এর প্রাথমিক পরীক্ষা।"+
+ "\nসম্পূর্ণ SSL, DNS ও Security Header"+
+ "\nপরীক্ষার জন্য অনুমোদিত scanner service প্রয়োজন।";
+
+ }catch(e){
+ result.innerText="সঠিক ওয়েবসাইট URL লিখুন।";
+ }
+}
+</script>
+
+</body>
+</html>
